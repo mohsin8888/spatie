@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Admin Panel')</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-6">
+                    <h1 class="text-2xl font-bold mr-2">Admin Panel</h1>
+                    <a href="{{ route('admin.dashboard') }}" class="hover:text-blue-200 transition">Dashboard</a>
+                    <a href="{{ route('admin.products.index') }}" class="hover:text-blue-200 transition">Products</a>
+                    <a href="{{ route('admin.users.index') }}" class="hover:text-blue-200 transition">Users</a>
+                    <a href="{{ route('admin.employees.index') }}" class="hover:text-blue-200 transition">Employees</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span>{{ auth()->guard('admin')->user()->name }}</span>
+                    <form method="POST" action="{{ route('admin.logout') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        @if(session('success'))
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @yield('content')
+    </div>
+</body>
+</html>
